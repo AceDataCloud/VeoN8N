@@ -56,12 +56,32 @@ test('invalid model and image combinations stop before a paid request', async ()
     { ...base, imageUrls: 'https://example.com/a.jpg,https://example.com/b.jpg,https://example.com/c.jpg' },
     { ...base, aspectRatio: '2:1' }, { ...base, resolution: '8k' },
     { ...base, model: 'veo3-fast', resolution: '4k' },
+    { ...base, model: 'veo31-fast', resolution: '4k' },
+    { ...base, model: 'veo31-fast', resolution: '4k', imageUrls: 'https://example.com/a.jpg' },
+    { ...base, model: 'veo31', resolution: '4k', imageUrls: 'https://example.com/a.jpg' },
+    { ...base, model: 'veo31-fast-ingredients', resolution: '4k', imageUrls: 'https://example.com/a.jpg' },
   ];
   for (const parameters of bad) {
     const ctx = context([parameters]);
     await assert.rejects(node.execute.call(ctx));
     assert.equal(ctx.calls.length, 0);
   }
+});
+
+test('4K is accepted for veo31 text-to-video while existing defaults remain unchanged', () => {
+  assert.deepEqual(body({ ...base, model: 'veo31', resolution: '4k' }), {
+    model: 'veo31', action: 'text2video', prompt: base.prompt, async: true, resolution: '4k',
+  });
+  assert.deepEqual(body(base), { model: 'veo31-fast', action: 'text2video', prompt: base.prompt, async: true });
+  for (const example of ['quickstart.json', 'generate-and-wait.json']) {
+    const workflow = require('../examples/' + example);
+    const create = workflow.nodes.find(node => node.name === 'Create');
+    assert.deepEqual(body(create.parameters), {
+      model: 'veo31-fast', action: 'text2video', prompt: create.parameters.prompt, async: true,
+    });
+  }
+  assert.equal(body({ ...base, model: 'veo31', imageUrls: 'https://example.com/a.jpg', resolution: '1080p' }).action, 'image2video');
+  assert.equal(body({ ...base, model: 'veo31-fast-ingredients', imageUrls: 'https://example.com/a.jpg', resolution: 'gif' }).action, 'ingredients2video');
 });
 
 test('image and Ingredients modes use documented actions and image counts', () => {

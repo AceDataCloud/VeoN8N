@@ -67,7 +67,7 @@ const properties: INodeProperties[] = [
       { name: 'Default', value: 'default' }, { name: '1080p', value: '1080p' },
       { name: 'GIF', value: 'gif' }, { name: '4K', value: '4k' },
     ],
-    description: 'Optional output resolution; 4K is available only with Veo 3.1 models',
+    description: 'Optional output resolution; 4K requires text-to-video with the Veo 3.1 model',
   },
   {
     displayName: 'Task ID', name: 'taskId', type: 'string', default: '', required: true,
@@ -130,9 +130,9 @@ export function videoBody(get: (name: string) => unknown): IDataObject {
   if (!ratios.includes(ratio)) throw new UserError('Select a supported aspect ratio');
   const resolution = requiredText(get('resolution'), 'Resolution', 10);
   if (!resolutions.includes(resolution)) throw new UserError('Select a supported resolution');
-  if (resolution === '4k' && !['veo31-fast', 'veo31', 'veo31-fast-ingredients'].includes(model))
-    throw new UserError('4K resolution requires a Veo 3.1 model');
   const action = images.length === 0 ? 'text2video' : model === models[4] ? 'ingredients2video' : 'image2video';
+  if (resolution === '4k' && (model !== 'veo31' || action !== 'text2video'))
+    throw new UserError('4K is only supported for text-to-video with Veo 3.1 (veo31)');
   const body: IDataObject = { model, action, prompt, async: true };
   if (images.length) {
     body.image_urls = images;
