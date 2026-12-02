@@ -17,7 +17,7 @@ In self-hosted n8n, sign in as an owner or admin. Open **Settings → Community 
 Sign in to Applications and copy the API key from the General Application card.
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=veon8n_readme_api_key).
-2. Open **General application** and copy its API key, or choose **Manage Keys → Create** for a separate n8n key.
+2. Find **General application**. If no key is shown on the card, select **Create API Key** first. Then copy its API key, or choose **Manage Keys → Create** for a separate n8n key.
 3. Check Veo access, current pricing and balance. If **Allowed APIs** is enabled, include both `/veo/videos` and `/veo/tasks`.
 
 ![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/VeoDify/bc7cdc93e333281d5e9f075d6d9431accfebfde3/_assets/tutorial/get-api-key-en.png)
