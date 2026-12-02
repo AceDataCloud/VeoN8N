@@ -61,7 +61,7 @@ Compare the task's trace ID and execution time with [Ace Data Cloud usage histor
 
 ## Other options and troubleshooting
 
-With one or two public HTTPS images, Create uses `image2video` and can set 16:9 or 9:16. Veo 3.1 Fast Ingredients requires one to three images and uses `ingredients2video`; it does not support text-only generation. A 4K output is limited to Veo 3.1 models. Other actions such as extension and reshoot are not in this first package release. Advanced combinations have contract tests, not claimed live n8n success. **Task → Get Many** queries up to 50 existing IDs without generation.
+With one or two public HTTPS images, Create uses `image2video` and can set 16:9 or 9:16. Veo 3.1 Fast Ingredients requires one to three images and uses `ingredients2video`; it does not support text-only generation. The public API permits 4K only for text-to-video with `veo31`. Other actions such as extension and reshoot are not in this first package release. Advanced combinations have contract tests, not claimed live n8n success. **Task → Get Many** queries up to 50 existing IDs without generation.
 
 | What you see | What to check |
 | --- | --- |
