@@ -24,8 +24,6 @@ Sign in to Applications and copy the API key from the General Application card.
 
 ![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/VeoDify/bc7cdc93e333281d5e9f075d6d9431accfebfde3/_assets/tutorial/get-api-key-en.png)
 
-![Create a separate key](https://raw.githubusercontent.com/AceDataCloud/VeoDify/bc7cdc93e333281d5e9f075d6d9431accfebfde3/_assets/tutorial/create-api-key-en.png)
-
 Copy only the application token. Do not include `Bearer `, quotation marks or a platform management token. Keep it out of workflow exports and screenshots.
 
 ### 3. Save the credential in n8n
